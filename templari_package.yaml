@@ -36,10 +36,19 @@ modbus:
     host: 192.168.1.155
     port: 8000
   
-    defaults_sensor: &defaults_sensor
+    # ancora di base senza scale/precision: ogni ancora qui sotto li definisce
+    # una sola volta, perche' ridefinire una chiave gia' ereditata con "<<:"
+    # fa scrivere a Home Assistant un warning "duplicate key" a ogni avvio.
+    # per i casi particolari partire da defaults_sensor_base e scrivere
+    # esplicitamente tutte le chiavi (vedi ad esempio Potenza Compressore)
+    defaults_sensor_base: &defaults_sensor_base
       scan_interval: 30
       input_type: input
       data_type: int16
+  
+    # valori in decimi (scala 0.1, 1 decimale)
+    defaults_sensor: &defaults_sensor
+      <<: *defaults_sensor_base
       scale: 0.1
       precision: 1
   
@@ -67,26 +76,26 @@ modbus:
       unit_of_measurement: giri
   
     defaults_bigpower_sensor: &defaults_bigpower_sensor
-      <<: *defaults_sensor
+      <<: *defaults_sensor_base
       device_class: power
       unit_of_measurement: kW
       scale: 10
       precision: 1
   
     defaults_smallpower_sensor: &defaults_smallpower_sensor
-      <<: *defaults_sensor
+      <<: *defaults_sensor_base
       device_class: power
       unit_of_measurement: W
       scale: 1
       precision: 0
   
     defaults_number_sensor: &defaults_number_sensor
-      <<: *defaults_sensor
+      <<: *defaults_sensor_base
       scale: 1
       precision: 0
   
     defaults_countdown_sensor: &defaults_countdown_sensor
-      <<: *defaults_sensor
+      <<: *defaults_sensor_base
       unit_of_measurement: s
       scale: 1
       precision: 0
@@ -201,8 +210,11 @@ modbus:
       - unique_id: pdc_templari_xx_p_compressore
         name: Templari XX Potenza Compressore
         address: 18
-        <<: *defaults_smallpower_sensor
+        <<: *defaults_sensor_base
+        device_class: power
+        unit_of_measurement: W
         scale: 10
+        precision: 0
   
       - unique_id: pdc_templari_xx_p_ventola
         name: Templari XX Potenza Ventola
@@ -233,8 +245,11 @@ modbus:
       - unique_id: pdc_templari_xx_p_output
         name: Templari XX Potenza di Output Termica
         address: 24
-        <<: *defaults_bigpower_sensor
+        <<: *defaults_sensor_base
+        device_class: power
+        unit_of_measurement: kW
         scale: 0.1
+        precision: 1
   
       - unique_id: pdc_templari_xx_countdown
         name: Templari XX Conto alla rovescia per nuova partenza
@@ -269,8 +284,11 @@ modbus:
       - unique_id: pdc_templari_xx_t_inverter
         name: Templari XX Temperatura Inverter
         address: 32
-        <<: *defaults_temperature_sensor
+        <<: *defaults_sensor_base
+        device_class: temperature
+        unit_of_measurement: °C
         scale: 1
+        precision: 1
   
       - unique_id: pdc_templari_xx_stato_macchina
         name: Templari XX Stato Macchina
@@ -285,14 +303,18 @@ modbus:
   #    - unique_id: pdc_templari_xx_giri_primario_supervisore
   #      name: Templari XX Giri Primario richiesti da Supervisore
   #      address: 81
-  #      <<: *defaults_rps_sensor
+  #      <<: *defaults_sensor_base
+  #      unit_of_measurement: giri
   #      scale: 10
+  #      precision: 1
   
   #    - unique_id: pdc_templari_xx_giri_acs_supervisore
   #      name: Templari XX Giri ACS richiesti da Supervisore
   #      address: 82
-  #      <<: *defaults_rps_sensor
+  #      <<: *defaults_sensor_base
+  #      unit_of_measurement: giri
   #      scale: 10
+  #      precision: 1
   
       # da me questo registro ha un valore fisso senza senso quello reale è quello "da supervisore"
       - unique_id: pdc_templari_xx_setpoint_chiller
@@ -468,17 +490,32 @@ template:
         }}
       availability: "{{ (states('sensor.templari_xx_errore_inverter')|is_number) }}"
 
-    # questo sensore che unifica i bit attivi puà essere utile ma ha un problema:
-    # se supera i 255 caratteri da valore sconosciuto... non ho trovato ancora una
-    # soluzione se ce l'avete fatemi sapere...
+    # questo sensore unifica i bit attivi: lo stato contiene solo il numero di bit
+    # attivi (lo stato di un'entita' non puo' superare i 255 caratteri), mentre
+    # l'elenco completo sta nell'attributo "elenco", che non ha quel limite.
+    # "elenco" e' un dizionario (es. Bit 10: Digital input 10: primary flow switch)
+    # cosi' nei dettagli dell'entita' Home Assistant lo mostra una voce per riga.
+    # per mostrarlo in una card markdown:
+    #   {% for bit, descr in state_attr('sensor.templari_xx_bit_attivi', 'elenco').items() %}
+    #   - **{{ bit }}** {{ descr }}
+    #   {% endfor %}
     - name: templari_xx_bit_attivi
       unique_id: templari_xx_bit_attivi
+      icon: mdi:format-list-checks
       state: >-
         {{ expand(integration_entities('modbus')
           | select('search', '^binary_sensor.templari_xx_bit')
-          | select('is_state', 'on')
-          | reverse)
+          | select('is_state', 'on'))
         | selectattr('name', 'search', '^(?!.*Undocumented).*')
-        | map(attribute='name') 
-        | join(' | ') }}
-          
+        | list | count }}
+      attributes:
+        elenco: >-
+          {%- set ns = namespace(d={}) -%}
+          {%- for s in expand(integration_entities('modbus')
+                | select('search', '^binary_sensor.templari_xx_bit')
+                | select('is_state', 'on'))
+              | selectattr('name', 'search', '^(?!.*Undocumented).*') -%}
+            {%- set p = s.name.split(' - ', 1) -%}
+            {%- set ns.d = dict(ns.d, **{p[0]: p[1] if p | count > 1 else ''}) -%}
+          {%- endfor -%}
+          {{ ns.d }}
