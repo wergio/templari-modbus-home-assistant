@@ -1,5 +1,5 @@
 # Script per rinominare le entità bit modbus Templari
-# versione 1.0 by Daniele "Wergio" Vergini
+# versione 1.1 by Daniele "Wergio" Vergini
 #
 # creare un nuovo script da interfaccia, entrare in modalità yaml e incollare
 # poi basta lanciare questo script una volta sola dopo aver attivato i sensori modbus
