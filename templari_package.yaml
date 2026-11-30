@@ -1,4 +1,4 @@
-# Package Home Assistant per entit‡ Templari Modbus/TCP
+# Package Home Assistant per entit√† Templari Modbus/TCP
 # versione 1.1 by Daniele "Wergio" Vergini
 # testato con versione pannello 1.8.55
 #
@@ -12,22 +12,22 @@
 # operazioni da fare manualmente:
 # - mettere l'ip privato corretto del vostro pannello in "host"
 # - fare trova sostituisci in tutto il file di "templari_xx" con quello che
-#   volete sia il prefisso dello unique_id delle vostre entit‡
+#   volete sia il prefisso dello unique_id delle vostre entit√†
 # - fare trova sostituisci in tutto il file di "Templari XX" con quello che
-#   volete sia il prefisso del nome delle vostre entit‡, da quello viene
-#   generato anche l'id dell'entit‡ che sar‡ ad esempio "templari_xx" se
-#   lasciate com'Ë
+#   volete sia il prefisso del nome delle vostre entit√†, da quello viene
+#   generato anche l'id dell'entit√† che sar√† ad esempio "templari_xx" se
+#   lasciate com'√®
 # - scorrete manualmente il file per commentare o de-commentare a seconda
-#   delle entit‡ che vi servono
-# - fare riavvio completo di HA per rendere attive le entit‡ modbus.
+#   delle entit√† che vi servono
+# - fare riavvio completo di HA per rendere attive le entit√† modbus.
 #   se non risultano disponibili contattare Templari per capire come mai.
-#   alcuni hanno segnalato che la porta Ë 8010 invece di 8000 su alcuni pannelli
+#   alcuni hanno segnalato che la porta √® 8010 invece di 8000 su alcuni pannelli
 # - lanciate una tantum lo script "rename_bits.yaml" fornito separatamente per
 #   dare i nomi corretti ai bit di allarme, basta creare un nuovo script
-#   da interfaccia, andare in modalit‡ yaml e copiarci dentro il contenuto
+#   da interfaccia, andare in modalit√† yaml e copiarci dentro il contenuto
 #   del file, seguire le istruzioni prima di eseguirlo
 # - prendere spunto da file "plancia.yaml" per come impostare la vostra
-#   plancia con le varie entit‡ ottenute (vengono utilizzati vari custom
+#   plancia con le varie entit√† ottenute (vengono utilizzati vari custom
 #   components da prelevare con HACS)
 
 modbus:
@@ -56,7 +56,7 @@ modbus:
     defaults_temperature_sensor: &defaults_temperature_sensor
       <<: *defaults_sensor
       device_class: temperature
-      unit_of_measurement: ∞C
+      unit_of_measurement: ¬∞C
   
     defaults_pressure_sensor: &defaults_pressure_sensor
       <<: *defaults_sensor
@@ -267,7 +267,7 @@ modbus:
         <<: *defaults_number_sensor
   
       - unique_id: pdc_templari_xx_velocita_rotore
-        name: Templari XX Velocit‡ Rotore
+        name: Templari XX Velocit√† Rotore
         address: 29
         <<: *defaults_frequency_sensor
   
@@ -286,7 +286,7 @@ modbus:
         address: 32
         <<: *defaults_sensor_base
         device_class: temperature
-        unit_of_measurement: ∞C
+        unit_of_measurement: ¬∞C
         scale: 1
         precision: 1
   
@@ -296,7 +296,7 @@ modbus:
         <<: *defaults_number_sensor
   
       - unique_id: pdc_templari_xx_modalita_funzionamento
-        name: Templari XX Modalit‡ Funzionamento
+        name: Templari XX Modalit√† Funzionamento
         address: 80
         <<: *defaults_number_sensor
   
@@ -316,19 +316,19 @@ modbus:
   #      scale: 10
   #      precision: 1
   
-      # da me questo registro ha un valore fisso senza senso quello reale Ë quello "da supervisore"
+      # da me questo registro ha un valore fisso senza senso quello reale √® quello "da supervisore"
       - unique_id: pdc_templari_xx_setpoint_chiller
         name: Templari XX Temperatura Setpoint Chiller
         address: 93
         <<: *defaults_temperature_sensor
   
-      # da me questo registro ha un valore fisso senza senso quello reale Ë quello "da supervisore"
+      # da me questo registro ha un valore fisso senza senso quello reale √® quello "da supervisore"
       - unique_id: pdc_templari_xx_setpoint_heat_pump
         name: Templari XX Temperatura Setpoint Heat Pump
         address: 94
         <<: *defaults_temperature_sensor
   
-      # da me questo registro ha un valore fisso senza senso quello reale Ë quello "da supervisore"
+      # da me questo registro ha un valore fisso senza senso quello reale √® quello "da supervisore"
       - unique_id: pdc_templari_xx_setpoint_acs
         name: Templari XX Temperatura Setpoint ACS
         address: 95

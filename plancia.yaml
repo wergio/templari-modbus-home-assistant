@@ -9,7 +9,7 @@
 # IMPORTANTE: per funzionare dovete avere prima caricato il
 # "templari_package.yaml", aver lanciato lo script "rename_bits.yaml"
 # e dovete sostituire con cerca/sostituisci "templari_xx" con 
-# il prefisso corretto delle vostre entità
+# il prefisso corretto delle vostre entitÃ 
 #
 # per funzionare serve avere installati i seguenti componenti 
 # aggiuntivi HACS:
@@ -32,7 +32,7 @@ views:
                 name: Stato Macchina
                 state: "{{ states('sensor.templari_xx_stato_macchina_decodificato') }}"
                 secondary: >-
-                  Modalità {{
+                  ModalitÃ  {{
                   states('sensor.templari_xx_modalita_funzionamento_decodificato') }}
               - type: custom:template-entity-row
                 entity: sensor.templari_xx_giri_compressore
@@ -55,12 +55,12 @@ views:
               - type: custom:template-entity-row
                 entity: sensor.templari_xx_temperatura_acs_b3
                 name: Temperatura Acqua Calda Sanitaria
-                state: "{{ states('sensor.templari_xx_temperatura_acs_b3') }} °C"
+                state: "{{ states('sensor.templari_xx_temperatura_acs_b3') }} Â°C"
                 secondary: >-
                   SetPoint {% if states('sensor.templari_xx_modalita_funzionamento') in
                   ['0','1','2'] %}{{
                   states('sensor.templari_xx_temperatura_setpoint_acs_richiesti_da_supervisore')
-                  }} °C{% else %}assente{% endif %}
+                  }} Â°C{% else %}assente{% endif %}
                 icon: >-
                   {% if (states('sensor.templari_xx_giri_compressore') | int(0) != 0) and
                   (states('binary_sensor.templari_xx_bit_18') == 'on')
@@ -72,14 +72,14 @@ views:
               - type: custom:template-entity-row
                 entity: sensor.templari_xx_temperatura_acqua_tecnica_b2
                 name: Temperatura Acqua Tecnica
-                state: "{{ states('sensor.templari_xx_temperatura_acqua_tecnica_b2') }} °C"
+                state: "{{ states('sensor.templari_xx_temperatura_acqua_tecnica_b2') }} Â°C"
                 secondary: >-
                   SetPoint {% if states('sensor.templari_xx_modalita_funzionamento') in
                   ['2','4'] %}{{ states('sensor.templari_xx_temperatura_setpoint_chiller')
-                  }} °C{% elif states('sensor.templari_xx_modalita_funzionamento') in
+                  }} Â°C{% elif states('sensor.templari_xx_modalita_funzionamento') in
                   ['1','3'] %}{{
                   states('sensor.templari_xx_temperatura_setpoint_heat_pump_richiesti_da_supervisore')
-                  }} °C{% else %}assente{% endif %}
+                  }} Â°C{% else %}assente{% endif %}
                 icon: >-
                   {% if (states('sensor.templari_xx_giri_compressore') | int(0) != 0) and
                   (states('binary_sensor.templari_xx_bit_18') != 'on') %}{% if

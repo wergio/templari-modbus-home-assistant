@@ -1,33 +1,33 @@
-# Script per rinominare le entit‡ bit modbus Templari
+# Script per rinominare le entit√† bit modbus Templari
 # versione 1.0 by Daniele "Wergio" Vergini
 #
-# creare un nuovo script da interfaccia, entrare in modalit‡ yaml e incollare
+# creare un nuovo script da interfaccia, entrare in modalit√† yaml e incollare
 # poi basta lanciare questo script una volta sola dopo aver attivato i sensori modbus
 
-alias: Rinomina entit‡ bit Modbus Templari
+alias: Rinomina entit√† bit Modbus Templari
 description: >
   Script da eseguire una tantum che automatizza la rinomina, secondo
   documentazione Templari "SVK V13-ENG.pdf", dei binary_sensors generati dai
   discrete input modbus. 
 
-  Prima di lanciare questo script Ë necessario:
+  Prima di lanciare questo script √® necessario:
 
   1) aver installato tramite HACS il componente aggiuntivo Spook che permette la
-  rinomina di entit‡, vedi https://spook.boo 
+  rinomina di entit√†, vedi https://spook.boo 
 
   2) aver inserito nella configurazione modbus la lettura di registri binari in
-  modo sequenziale (gi‡ presente di default nel file templari_package.yaml)
+  modo sequenziale (gi√† presente di default nel file templari_package.yaml)
 fields:
   entity_name:
-    name: Nome Entit‡
+    name: Nome Entit√†
     required: true
     example: pdc_templari
     description: >-
-      Metti nella casella l'id delle entit‡ bit, ad esempio: "templari_xx_bit"
-      (occhio Ë id entit‡, che viene dedotto dal "name", non Ë l'"unique_id").
-      Nota bene: prima di eseguire lo script devi aver gi‡ generato le entit‡
+      Metti nella casella l'id delle entit√† bit, ad esempio: "templari_xx_bit"
+      (occhio √® id entit√†, che viene dedotto dal "name", non √® l'"unique_id").
+      Nota bene: prima di eseguire lo script devi aver gi√† generato le entit√†
       modbus con l'apposita configurazione modbus con virtual_count, dovresti
-      avere una serie di 120 entit‡ con nome uguale e contatore numerico
+      avere una serie di 120 entit√† con nome uguale e contatore numerico
       progressivo
     selector:
       text: 
