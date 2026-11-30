@@ -42,14 +42,6 @@ sequence:
       name: "Bit 2 - Digital input 2: compressor overload"
   - action: homeassistant.rename_entity
     data:
-      entity_id: binary_sensor.{{ entity_name }}
-      name: "Bit 1 - Digital input 1: remote chiller/heat pump"
-  - action: homeassistant.rename_entity
-    data:
-      entity_id: binary_sensor.{{ entity_name }}_1
-      name: "Bit 2 - Digital input 2: compressor overload"
-  - action: homeassistant.rename_entity
-    data:
       entity_id: binary_sensor.{{ entity_name }}_2
       name: "Bit 3 - Digital input 3: compressor high pressure"
   - action: homeassistant.rename_entity
