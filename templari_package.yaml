@@ -355,6 +355,10 @@ modbus:
         <<: *defaults_temperature_sensor
   
 # integrale di riemann della potenza assorbita per rilevare l'energia
+# max_sub_interval: se la potenza resta identica per piu' di un minuto
+# l'integrale si aggiorna comunque con l'ultimo valore, cosi' l'energia non
+# viene contata in ritardo (es. a cavallo della mezzanotte negli utility_meter)
+# round: 3 decimali in kWh, cioe' risoluzione al Wh
 sensor:
   - platform: integration
     name: templari_xx_consumo_riemann_total
@@ -362,6 +366,9 @@ sensor:
     source: sensor.templari_xx_potenza_assorbita_totale
     unit_prefix: k
     method: left
+    round: 3
+    max_sub_interval:
+      minutes: 1
 
 # e della potenza termica
   - platform: integration
@@ -369,6 +376,9 @@ sensor:
     unique_id: templari_xx_output_termico_riemann_total
     source: sensor.templari_xx_potenza_di_output_termica
     method: left
+    round: 3
+    max_sub_interval:
+      minutes: 1
 
 # contatori utility_meter
 utility_meter:
