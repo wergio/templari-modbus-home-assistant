@@ -1,5 +1,5 @@
 # Package Home Assistant per entità Templari Modbus/TCP
-# versione 1.2 by Daniele "Wergio" Vergini
+# versione 1.3 by Daniele "Wergio" Vergini
 # testato con versione pannello 1.8.55
 #
 # questo file "templari_package.yaml" va copiato nella stessa directory
@@ -35,7 +35,7 @@ modbus:
     type: tcp
     host: 192.168.1.155
     port: 8000
-  
+
     # ancore di base senza scale/precision: ogni ancora qui sotto li definisce
     # una sola volta, perche' ridefinire una chiave gia' ereditata con "<<:"
     # fa scrivere a Home Assistant un warning "duplicate key" a ogni avvio.
@@ -62,44 +62,44 @@ modbus:
       <<: *defaults_sensor_base
       scale: 0.1
       precision: 1
-  
+
     defaults_temperature_sensor: &defaults_temperature_sensor
       <<: *defaults_sensor
       device_class: temperature
       unit_of_measurement: °C
-  
+
     defaults_pressure_sensor: &defaults_pressure_sensor
       <<: *defaults_sensor
       device_class: pressure
       unit_of_measurement: bar
-  
+
     defaults_flow_sensor: &defaults_flow_sensor
       <<: *defaults_sensor
       device_class: volume_flow_rate
       unit_of_measurement: L/min
-  
+
     defaults_percentage_sensor: &defaults_percentage_sensor
       <<: *defaults_sensor
       unit_of_measurement: '%'
-  
+
     defaults_rps_sensor: &defaults_rps_sensor
       <<: *defaults_sensor
       unit_of_measurement: giri
-  
+
     defaults_bigpower_sensor: &defaults_bigpower_sensor
       <<: *defaults_sensor_base
       device_class: power
       unit_of_measurement: kW
       scale: 10
       precision: 1
-  
+
     defaults_smallpower_sensor: &defaults_smallpower_sensor
       <<: *defaults_sensor_base
       device_class: power
       unit_of_measurement: W
       scale: 1
       precision: 0
-  
+
     defaults_number_sensor: &defaults_number_sensor
       <<: *defaults_sensor_base
       scale: 1
@@ -114,18 +114,18 @@ modbus:
       <<: *defaults_modbus_register
       scale: 1
       precision: 0
-  
+
     defaults_countdown_sensor: &defaults_countdown_sensor
       <<: *defaults_sensor_base
       unit_of_measurement: s
       scale: 1
       precision: 0
-  
+
     defaults_frequency_sensor: &defaults_frequency_sensor
       <<: *defaults_sensor
       device_class: frequency
       unit_of_measurement: Hz
-  
+
     # lettura sequenziale di 120 parametri bit in modo efficiente
     # usare lo script "rename_bits" per dargli dei nomi sensati
     binary_sensors:
@@ -135,99 +135,99 @@ modbus:
         input_type: discrete_input
         address: 0
         virtual_count: 119
-  
+
     # sensori da input register 16bit
     sensors:
       - unique_id: pdc_templari_xx_B1_t_subcooling
         name: Templari XX Temperatura Subcooling (B1)
         address: 0
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B2_t_acqua_tecnica
         name: Templari XX Temperatura Acqua Tecnica (B2)
         address: 1
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B3_t_acs
         name: Templari XX Temperatura ACS (B3)
         address: 2
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B4_t_ritorno
         name: Templari XX Temperatura Ritorno (B4)
         address: 3
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B5_portata
         name: Templari XX Portata (B5)
         address: 4
         <<: *defaults_flow_sensor
-  
+
       - unique_id: pdc_templari_xx_B6_t_testa_compressore
         name: Templari XX Temperatura Testa Compressore (B6)
         address: 5
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B7_t_mandata
         name: Templari XX Temperatura Mandata (B7)
         address: 6
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B8_t_esterna
         name: Templari XX Temperatura Esterna (B8)
         address: 7
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B9_t_scarico
         name: Templari XX Temperatura Scarico (B9)
         address: 8
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B10_t_aspirazione
         name: Templari XX Temperatura Aspirazione (B10)
         address: 9
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_B11_alta_pressione
         name: Templari XX Alta Pressione (B11)
         address: 10
         <<: *defaults_pressure_sensor
-  
+
       - unique_id: pdc_templari_xx_B12_bassa_pressione
         name: Templari XX Bassa Pressione (B12)
         address: 11
         <<: *defaults_pressure_sensor
-  
+
       - unique_id: pdc_templari_xx_t_scarico_gas
         name: Templari XX Temperatura Scarico Gas
         address: 12
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_t_superheating
         name: Templari XX Temperatura Superheating
         address: 13
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_t_superheating_valvola_a
         name: Templari XX Temperatura Superheating Valvola di Espansione
         address: 14
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_apertura_valvola_a
         name: Templari XX Percentuale Apertura Valvola di Espansione
         address: 15
         <<: *defaults_percentage_sensor
-  
+
       - unique_id: pdc_templari_xx_giri_compressore
         name: Templari XX Giri Compressore
         address: 16
         <<: *defaults_rps_sensor
-  
+
       - unique_id: pdc_templari_xx_percentuale_compressore
         name: Templari XX Percentuale Compressore
         address: 17
         <<: *defaults_percentage_sensor
-  
+
       - unique_id: pdc_templari_xx_p_compressore
         name: Templari XX Potenza Compressore
         address: 18
@@ -236,32 +236,32 @@ modbus:
         unit_of_measurement: W
         scale: 10
         precision: 0
-  
+
       - unique_id: pdc_templari_xx_p_ventola
         name: Templari XX Potenza Ventola
         address: 19
         <<: *defaults_smallpower_sensor
-  
+
   #    - unique_id: pdc_templari_xx_p_ventola_2
   #      name: Templari XX Potenza Ventola 2
   #      address: 20
   #      <<: *defaults_smallpower_sensor
-  
+
       - unique_id: pdc_templari_xx_COP
         name: Templari XX COP
         address: 21
         <<: *defaults_sensor
-  
+
       - unique_id: pdc_templari_xx_p_assorbita_totale
         name: Templari XX Potenza Assorbita Totale
         address: 22
         <<: *defaults_smallpower_sensor
-  
+
       - unique_id: pdc_templari_xx_p_input
         name: Templari XX Potenza di Input Elettrica
         address: 23
         <<: *defaults_smallpower_sensor
-  
+
       - unique_id: pdc_templari_xx_p_output
         name: Templari XX Potenza di Output Termica
         address: 24
@@ -270,37 +270,37 @@ modbus:
         unit_of_measurement: kW
         scale: 0.1
         precision: 1
-  
+
       - unique_id: pdc_templari_xx_countdown
         name: Templari XX Conto alla rovescia per nuova partenza
         address: 25
         <<: *defaults_countdown_sensor
-  
+
       - unique_id: pdc_templari_xx_stato_defrost
         name: Templari XX Stato Defrost
         address: 26
         <<: *defaults_code_sensor
-  
+
       - unique_id: pdc_templari_xx_numero_defrost
         name: Templari XX Numero Defrost fatti
         address: 27
         <<: *defaults_number_sensor
-  
+
       - unique_id: pdc_templari_xx_velocita_rotore
         name: Templari XX Velocità Rotore
         address: 29
         <<: *defaults_frequency_sensor
-  
+
       - unique_id: pdc_templari_xx_status_inverter
         name: Templari XX Stato Inverter
         address: 30
         <<: *defaults_code_sensor
-  
+
       - unique_id: pdc_templari_xx_errore_inverter
         name: Templari XX Errore Inverter
         address: 31
         <<: *defaults_code_sensor
-  
+
       - unique_id: pdc_templari_xx_t_inverter
         name: Templari XX Temperatura Inverter
         address: 32
@@ -309,17 +309,17 @@ modbus:
         unit_of_measurement: °C
         scale: 1
         precision: 1
-  
+
       - unique_id: pdc_templari_xx_stato_macchina
         name: Templari XX Stato Macchina
         address: 79
         <<: *defaults_code_sensor
-  
+
       - unique_id: pdc_templari_xx_modalita_funzionamento
         name: Templari XX Modalità Funzionamento
         address: 80
         <<: *defaults_code_sensor
-  
+
   #    - unique_id: pdc_templari_xx_giri_primario_supervisore
   #      name: Templari XX Giri Primario richiesti da Supervisore
   #      address: 81
@@ -327,7 +327,7 @@ modbus:
   #      unit_of_measurement: giri
   #      scale: 10
   #      precision: 1
-  
+
   #    - unique_id: pdc_templari_xx_giri_acs_supervisore
   #      name: Templari XX Giri ACS richiesti da Supervisore
   #      address: 82
@@ -335,45 +335,45 @@ modbus:
   #      unit_of_measurement: giri
   #      scale: 10
   #      precision: 1
-  
+
       # da me questo registro ha un valore fisso senza senso quello reale è quello "da supervisore"
       - unique_id: pdc_templari_xx_setpoint_chiller
         name: Templari XX Temperatura Setpoint Chiller
         address: 93
         <<: *defaults_temperature_sensor
-  
+
       # da me questo registro ha un valore fisso senza senso quello reale è quello "da supervisore"
       - unique_id: pdc_templari_xx_setpoint_heat_pump
         name: Templari XX Temperatura Setpoint Heat Pump
         address: 94
         <<: *defaults_temperature_sensor
-  
+
       # da me questo registro ha un valore fisso senza senso quello reale è quello "da supervisore"
       - unique_id: pdc_templari_xx_setpoint_acs
         name: Templari XX Temperatura Setpoint ACS
         address: 95
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_setpoint_chiller_supervisore
         name: Templari XX Temperatura Setpoint Chiller richiesti da Supervisore
         address: 96
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_setpoint_heat_pump_supervisore
         name: Templari XX Temperatura Setpoint Heat Pump richiesti da Supervisore
         address: 97
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_setpoint_acs_supervisore
         name: Templari XX Temperatura Setpoint ACS richiesti da Supervisore
         address: 98
         <<: *defaults_temperature_sensor
-  
+
       - unique_id: pdc_templari_xx_setpoint_active
         name: Templari XX Temperatura Setpoint Active
         address: 99
         <<: *defaults_temperature_sensor
-  
+
 # integrale di riemann della potenza assorbita per rilevare l'energia
 # max_sub_interval: se la potenza resta identica per piu' di un minuto
 # l'integrale si aggiorna comunque con l'ultimo valore, cosi' l'energia non
@@ -452,11 +452,11 @@ template:
       unique_id: templari_xx_stato_macchina_decodificato
       icon: mdi:heat-pump
       state: >-
-        {{ 
+        {{
           {
-          "0": "Spenta", 
-          "1": "Accesa", 
-          "2": "Risparmio Energia", 
+          "0": "Spenta",
+          "1": "Accesa",
+          "2": "Risparmio Energia",
           "3": "Auto"
           }.get(states('sensor.templari_xx_stato_macchina'), "Sconosciuto")
         }}
@@ -466,10 +466,10 @@ template:
       unique_id: templari_xx_modalita_funzionamento_decodificato
       icon: mdi:cog-box
       state: >-
-        {{ 
+        {{
           {
-          "0": "solo ACS", 
-          "1": "riscaldamento e ACS", 
+          "0": "solo ACS",
+          "1": "riscaldamento e ACS",
           "2": "raffrescamento e ACS",
           "3": "solo riscaldamento",
           "4": "solo raffrescamento"
@@ -481,10 +481,10 @@ template:
       unique_id: templari_xx_stato_inverter_decodificato
       icon: mdi:heat-pump-outline
       state: >-
-        {{ 
+        {{
           {
-          "0": "Spento", 
-          "1": "Acceso", 
+          "0": "Spento",
+          "1": "Acceso",
           "2": "In Allarme"
           }.get(states('sensor.templari_xx_stato_inverter'), "Sconosciuto")
         }}
@@ -494,29 +494,29 @@ template:
       unique_id: templari_xx_errore_inverter_decodificato
       icon: mdi:alert-circle
       state: >-
-        {{ 
+        {{
           {
           "0": "Nessuno",
-          "1": "sovracorrente", 
-          "2": "sovraccarico motore", 
-          "3": "sovratensione", 
-          "4": "sottotensione", 
-          "5": "temperatura elevata", 
+          "1": "sovracorrente",
+          "2": "sovraccarico motore",
+          "3": "sovratensione",
+          "4": "sottotensione",
+          "5": "temperatura elevata",
           "6": "temperatura bassa",
-          "7": "sovracorrente hardware", 
-          "8": "temperatura elevata motore", 
-          "9": "riservato", 
-          "10": "CPU", 
-          "11": "parametro default", 
-          "12": "corrente continua perturbata", 
-          "13": "timeout comunicazione seriale", 
-          "14": "termistore", 
-          "15": "autotuning", 
-          "16": "disabilitato", 
-          "17": "fase motore assente", 
-          "18": "ventola", 
+          "7": "sovracorrente hardware",
+          "8": "temperatura elevata motore",
+          "9": "riservato",
+          "10": "CPU",
+          "11": "parametro default",
+          "12": "corrente continua perturbata",
+          "13": "timeout comunicazione seriale",
+          "14": "termistore",
+          "15": "autotuning",
+          "16": "disabilitato",
+          "17": "fase motore assente",
+          "18": "ventola",
           "19": "stallo motore"
-          }.get(states('sensor.templari_xx_errore_inverter'), "Sconosciuto") 
+          }.get(states('sensor.templari_xx_errore_inverter'), "Sconosciuto")
         }}
       availability: "{{ (states('sensor.templari_xx_errore_inverter')|is_number) }}"
 
