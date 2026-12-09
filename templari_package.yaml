@@ -36,22 +36,32 @@ modbus:
     host: 192.168.1.155
     port: 8000
   
-    # ancora di base senza scale/precision: ogni ancora qui sotto li definisce
+    # ancore di base senza scale/precision: ogni ancora qui sotto li definisce
     # una sola volta, perche' ridefinire una chiave gia' ereditata con "<<:"
     # fa scrivere a Home Assistant un warning "duplicate key" a ogni avvio.
     # per i casi particolari partire da defaults_sensor_base e scrivere
-    # esplicitamente tutte le chiavi (vedi ad esempio Potenza Compressore)
-    defaults_sensor_base: &defaults_sensor_base
+    # esplicitamente tutte le chiavi (vedi ad esempio Potenza Compressore).
+
+    # registro letto ogni 30 secondi, senza state_class: base comune dei
+    # sensori-misura (defaults_sensor_base) e dei sensori-codice
+    # (defaults_code_sensor). non usarla direttamente nei sensori
+    defaults_modbus_register: &defaults_modbus_register
       scan_interval: 30
       input_type: input
       data_type: int16
-  
+
+    # base dei sensori che misurano una grandezza. state_class: measurement
+    # sta qui cosi' lo ereditano tutti: senza, Home Assistant non salva le
+    # statistiche a lungo termine
+    defaults_sensor_base: &defaults_sensor_base
+      <<: *defaults_modbus_register
+      state_class: measurement
+
     # valori in decimi (scala 0.1, 1 decimale)
     defaults_sensor: &defaults_sensor
       <<: *defaults_sensor_base
       scale: 0.1
       precision: 1
-      state_class: measurement
   
     defaults_temperature_sensor: &defaults_temperature_sensor
       <<: *defaults_sensor
@@ -92,6 +102,16 @@ modbus:
   
     defaults_number_sensor: &defaults_number_sensor
       <<: *defaults_sensor_base
+      scale: 1
+      precision: 0
+
+    # sensori il cui valore e' un codice (stato, modalita', errore) e non una
+    # misura: senza state_class Home Assistant non calcola medie orarie prive
+    # di senso e nella cronologia li mostra come timeline a barre invece che
+    # come linea. non hanno statistiche a lungo termine: il loro storico dura
+    # quanto purge_keep_days del recorder (10 giorni di default)
+    defaults_code_sensor: &defaults_code_sensor
+      <<: *defaults_modbus_register
       scale: 1
       precision: 0
   
@@ -259,7 +279,7 @@ modbus:
       - unique_id: pdc_templari_xx_stato_defrost
         name: Templari XX Stato Defrost
         address: 26
-        <<: *defaults_number_sensor
+        <<: *defaults_code_sensor
   
       - unique_id: pdc_templari_xx_numero_defrost
         name: Templari XX Numero Defrost fatti
@@ -274,12 +294,12 @@ modbus:
       - unique_id: pdc_templari_xx_status_inverter
         name: Templari XX Stato Inverter
         address: 30
-        <<: *defaults_number_sensor
+        <<: *defaults_code_sensor
   
       - unique_id: pdc_templari_xx_errore_inverter
         name: Templari XX Errore Inverter
         address: 31
-        <<: *defaults_number_sensor
+        <<: *defaults_code_sensor
   
       - unique_id: pdc_templari_xx_t_inverter
         name: Templari XX Temperatura Inverter
@@ -293,12 +313,12 @@ modbus:
       - unique_id: pdc_templari_xx_stato_macchina
         name: Templari XX Stato Macchina
         address: 79
-        <<: *defaults_number_sensor
+        <<: *defaults_code_sensor
   
       - unique_id: pdc_templari_xx_modalita_funzionamento
         name: Templari XX Modalità Funzionamento
         address: 80
-        <<: *defaults_number_sensor
+        <<: *defaults_code_sensor
   
   #    - unique_id: pdc_templari_xx_giri_primario_supervisore
   #      name: Templari XX Giri Primario richiesti da Supervisore
